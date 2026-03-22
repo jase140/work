@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevOps Engineer — Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0c0f;
+      --surface: #111418;
+      --border: #1e2530;
+      --accent: #00e5a0;
+      --accent2: #0084ff;
+      --text: #e8edf3;
+      --muted: #6b7d8f;
+      --tag-bg: #141c26;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      min-height: 100vh;
+      padding: 40px 24px;
+      overflow-x: hidden;
+    }
+
+    /* Animated grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── HEADER ── */
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 24px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .name-block h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -1px;
+    }
+
+    .name-block h1 span {
+      color: var(--accent);
+    }
+
+    .title-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 6px 14px;
+      margin-top: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .title-tag::before {
+      content: '●';
+      font-size: 0.5rem;
+      animation: blink 1.4s infinite;
+    }
+
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .contact-block a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-block a:hover { color: var(--accent); }
+
+    .contact-block span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── SUMMARY ── */
+    .summary {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #a8b8c8;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .summary strong { color: var(--text); }
+
+    /* ── GRID LAYOUT ── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 32px;
+      padding-top: 32px;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── EXPERIENCE ── */
+    .experience { animation: fadeUp 0.6s 0.2s ease both; }
+
+    .job {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent2);
+      margin-bottom: 14px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .job:hover {
+      border-left-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .job-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .job-period {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+      background: rgba(0,229,160,0.07);
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+
+    .job-company {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .job ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .job ul li {
+      font-size: 0.88rem;
+      color: #8fa0b0;
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .job ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-size: 0.7rem;
+      top: 2px;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 28px; }
+
+    /* ── SKILLS ── */
+    .skills-group { animation: fadeUp 0.6s 0.3s ease both; }
+
+    .skill-category {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text);
+      padding: 4px 10px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── CERTS ── */
+    .certs { animation: fadeUp 0.6s 0.35s ease both; }
+
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      transition: border-color 0.2s;
+    }
+
+    .cert-item:hover { border-color: var(--accent2); }
+
+    .cert-icon {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #000;
+      flex-shrink: 0;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .cert-name { font-weight: 600; font-size: 0.78rem; }
+    .cert-issuer { font-size: 0.68rem; color: var(--muted); font-family: 'Space Mono', monospace; }
+
+    /* ── METRICS ── */
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .metric-card:hover { border-color: var(--accent); }
+
+    .metric-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── EDUCATION ── */
+    .education { animation: fadeUp 0.6s 0.45s ease both; }
+
+    .edu-item {
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent2);
+    }
+
+    .edu-degree { font-weight: 600; font-size: 0.9rem; margin-bottom: 2px; }
+    .edu-school { font-size: 0.78rem; color: var(--muted); font-family: 'Space Mono', monospace; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+      header { grid-template-columns: 1fr; }
+      .contact-block { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="name-block">
+      <h1>Alex <span>Rivera</span></h1>
+      <div class="title-tag">Senior DevOps Engineer · 8 yrs exp</div>
+    </div>
+    <div class="contact-block">
+      <span>📍 San Francisco, CA</span>
+      <a href="mailto:alex.rivera@email.com">alex.rivera@email.com</a>
+      <a href="#">linkedin.com/in/alexrivera</a>
+      <a href="#">github.com/alexrivera</a>
+    </div>
+  </header>
+
+  <!-- SUMMARY -->
+  <p class="summary">
+    <strong>Platform-minded DevOps engineer</strong> with 8 years building and scaling cloud-native infrastructure. 
+    Deep expertise in <strong>Kubernetes</strong>, <strong>CI/CD automation</strong>, and <strong>observability pipelines</strong>. 
+    Passionate about developer experience — reducing deployment friction and driving reliability through 
+    infrastructure-as-code and GitOps practices.
+  </p>
+
+  <!-- MAIN GRID -->
+  <div class="grid">
+
+    <!-- LEFT: EXPERIENCE -->
+    <div class="experience">
+      <div class="section-label">Experience</div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Senior DevOps Engineer</span>
+          <span class="job-period">2021 – Present</span>
+        </div>
+        <div class="job-company">Acme Corp · Full-time</div>
+        <ul>
+          <li>Architected multi-region Kubernetes platform on AWS EKS serving 400+ microservices</li>
+          <li>Reduced MTTR by 60% through centralized observability stack (Prometheus, Grafana, Loki)</li>
+          <li>Led migration from Jenkins to GitHub Actions, cutting pipeline runtime by 45%</li>
+          <li>Designed GitOps workflows with ArgoCD, enabling daily deployments across 5 teams</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">DevOps / Cloud Engineer</span>
+          <span class="job-period">2019 – 2021</span>
+        </div>
+        <div class="job-company">Nexus Technologies · Full-time</div>
+        <ul>
+          <li>Built Terraform modules for AWS infrastructure; managed 200+ resources across 3 accounts</li>
+          <li>Containerized 30+ legacy applications to Docker, enabling Kubernetes migration</li>
+          <li>Implemented secrets management with HashiCorp Vault, eliminating hardcoded credentials</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Systems / Linux Administrator</span>
+          <span class="job-period">2017 – 2019</span>
+        </div>
+        <div class="job-company">DataFlow Inc · Full-time</div>
+        <ul>
+          <li>Managed 80+ bare-metal and VM Linux servers (RHEL, Ubuntu) across two data centers</li>
+          <li>Automated patch management and provisioning with Ansible playbooks</li>
+          <li>Set up ELK stack for centralized log aggregation and alerting</li>
+        </ul>
+      </div>
+
+      <!-- METRICS -->
+      <div class="section-label" style="margin-top: 28px;">Key Numbers</div>
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-value">99.98%</div>
+          <div class="metric-label">Uptime SLA</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">60%</div>
+          <div class="metric-label">MTTR Reduction</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">400+</div>
+          <div class="metric-label">Microservices</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">8 yrs</div>
+          <div class="metric-label">Experience</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- SKILLS -->
+      <div class="skills-group">
+        <div class="section-label">Skills</div>
+
+        <div class="skill-category">Cloud & Infrastructure</div>
+        <div class="tags">
+          <span class="tag">AWS</span>
+          <span class="tag">GCP</span>
+          <span class="tag">Azure</span>
+          <span class="tag">Terraform</span>
+          <span class="tag">Pulumi</span>
+        </div>
+
+        <div class="skill-category">Containers & Orchestration</div>
+        <div class="tags">
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Helm</span>
+          <span class="tag">ArgoCD</span>
+          <span class="tag">Istio</span>
+        </div>
+
+        <div class="skill-category">CI/CD & Automation</div>
+        <div class="tags">
+          <span class="tag">GitHub Actions</span>
+          <span class="tag">Jenkins</span>
+          <span class="tag">GitLab CI</span>
+          <span class="tag">Ansible</span>
+        </div>
+
+        <div class="skill-category">Observability</div>
+        <div class="tags">
+          <span class="tag">Prometheus</span>
+          <span class="tag">Grafana</span>
+          <span class="tag">Datadog</span>
+          <span class="tag">Loki</span>
+          <span class="tag">PagerDuty</span>
+        </div>
+
+        <div class="skill-category">Languages & Scripting</div>
+        <div class="tags">
+          <span class="tag">Bash</span>
+          <span class="tag">Python</span>
+          <span class="tag">Go</span>
+          <span class="tag">YAML</span>
+        </div>
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="certs">
+        <div class="section-label">Certifications</div>
+
+        <div class="cert-item">
+          <div class="cert-icon">AWS</div>
+          <div>
+            <div class="cert-name">Solutions Architect – Professional</div>
+            <div class="cert-issuer">Amazon Web Services · 2023</div>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-icon">CKA</div>
+          <div>
+            <div class="cert-name">Certified Kubernetes Administrator</div>
+            <div class="cert-issuer">CNCF · 2022</div>
+          </div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-icon">GCP</div>
+          <div>
+            <div class="cert-name">Professional Cloud DevOps Engineer</div>
+            <div class="cert-issuer">Google Cloud · 2021</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="education">
+        <div class="section-label">Education</div>
+        <div class="edu-item">
+          <div class="edu-degree">B.S. Computer Science</div>
+          <div class="edu-school">State University · 2017</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
